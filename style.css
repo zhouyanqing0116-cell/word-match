@@ -1,0 +1,39 @@
+*{box-sizing:border-box}body{margin:0;height:100dvh;background:#174d46;color:#f6f4e8;font-family:system-ui,sans-serif;display:flex;flex-direction:column;overscroll-behavior:none}header{height:76px;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}header div{text-align:center}time{display:block;font-size:14px;margin-top:4px}button{font:inherit;color:inherit;background:#ffffff16;border:1px solid #ffffff35;border-radius:10px;padding:10px 16px;cursor:pointer}button:disabled{opacity:.3;cursor:default}main{flex:1;min-height:0;display:grid;place-items:center;padding:14px}#board{--cols:8;--rows:4;position:relative;width:min(95vw,calc((100dvh - 160px)*1.9));aspect-ratio:1.9;touch-action:none;user-select:none;-webkit-user-select:none}.tile{position:absolute;width:calc(100% / var(--cols) - 5px);height:calc(100% / var(--rows) - 6px);border-radius:10px;background:#fffbed;border:1px solid #dedbc9;box-shadow:0 3px 0 #c2c9b6;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-weight:650;font-size:var(--size);overflow-wrap:anywhere;line-height:1.2;overflow:hidden;touch-action:none;transition:left .16s ease,top .16s ease,opacity .15s,transform .15s}.tile.en{color:#244c70}.tile.zh{color:#286b50}.tile.selected,.tile.hit{outline:3px solid #e5c771;z-index:1}.tile.gone{opacity:0;transform:scale(.85)}body>p{min-height:32px;text-align:center;font-size:14px;margin:8px 16px}dialog{max-height:88dvh;overflow:auto;background:#20594f;color:#fff;border:1px solid #ffffff50;border-radius:16px;width:min(92vw,420px);padding:22px}dialog::backdrop{background:#071e23aa}dialog h2{margin-top:0}dialog>button{display:block;width:100%;margin:9px 0}#level-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#level-list button{padding:12px 4px;font-size:14px}@media(max-width:600px){header{padding:10px 14px}#board{aspect-ratio:1.1}.tile{padding:4px;border-radius:7px}}
+[hidden]{display:none!important}
+
+.tile.wrong{outline:3px solid #ce7770;z-index:1}
+
+/* Card presentation: inset each card within its existing movement cell. */
+body{background:#15534b;font-family:ui-rounded,"SF Pro Rounded","Avenir Next","PingFang SC",system-ui,sans-serif}
+header{height:86px;padding:18px 30px}header strong{font-size:18px;font-weight:650;letter-spacing:.03em}time{font-variant-numeric:tabular-nums;font-size:15px;letter-spacing:.08em;margin-top:6px;color:#c6ded4}
+button{background:#f9f6e9;color:#25574d;border:1px solid #f6f1dc;border-radius:13px;font-weight:650;box-shadow:0 2px 4px #062b2420;padding:11px 20px}button:active{background:#eae8d7}
+main{padding:18px 24px}#board{width:min(94vw,calc((100dvh - 180px)*1.9))}
+.tile{width:calc(86% / var(--cols));height:calc(86% / var(--rows));margin-left:calc(7% / var(--cols));margin-top:calc(7% / var(--rows));border-radius:14px;background:#fffaf0;border:1px solid #ebe5d7;box-shadow:0 2px 5px #082d2920;padding:7px;line-height:1.15;font-weight:700;letter-spacing:-.025em}
+.tile.en{color:#194b76;font-weight:750}.tile.zh{color:#36715b;font-weight:600;letter-spacing:.025em}
+.tile.selected,.tile.hit{outline:3px solid #e8c968;outline-offset:2px;background:#fff8df;box-shadow:0 2px 8px #082d2925}.tile.wrong{outline:3px solid #cc8179;outline-offset:2px;background:#fff3ed}
+body>p{font-size:15px;line-height:1.5;color:#d5e6dc;min-height:34px;margin:10px 20px 16px}
+dialog{border-radius:20px}dialog h2{font-size:23px;letter-spacing:.02em}dialog p{font-size:17px;line-height:1.6}
+@media(max-width:600px){header{padding:14px 18px}header strong{font-size:16px}main{padding:12px}.tile{padding:4px;border-radius:10px}}
+/* Textbook typography; retain the existing card geometry and colours. */
+.tile.en{font-family:"Times New Roman",Times,"Liberation Serif",serif;font-weight:400;font-style:normal;font-synthesis:none;letter-spacing:0}
+.tile.zh{font-family:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;font-weight:400;font-style:normal;font-synthesis:none;letter-spacing:0}
+
+@font-face{font-family:"Local Textbook Serif";src:url("fonts/tinos-Tinos-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Local Song";src:url("fonts/notoserifsc-NotoSerifSC%5Bwght%5D.ttf") format("truetype");font-weight:400;font-display:swap}
+.tile.en{font-family:"Times New Roman",Times,"Local Textbook Serif",serif}.tile.zh{font-family:"Songti SC","STSong","Local Song",serif}
+
+/* Presentation grid only: board indices and saved positions remain intact. */
+#board{display:grid;grid-template-columns:repeat(var(--visual-cols,4),minmax(0,1fr));grid-template-rows:repeat(var(--visual-rows,5),1fr);gap:16px;width:min(94vw,1120px,calc((100dvh - 190px)*1.45));aspect-ratio:auto;height:auto;align-self:center}
+.tile{position:relative;left:auto!important;top:auto!important;width:100%;height:auto;aspect-ratio:1.95;margin:0;border-radius:13px;padding:10px 14px;white-space:nowrap;overflow-wrap:normal;letter-spacing:0;font-size:var(--size);min-width:0;min-height:0}
+main{padding:14px 24px}body>p{margin-bottom:12px}
+@media(max-width:699px){#board{gap:10px;width:min(94vw,calc((100dvh - 180px)*.96))}.tile{padding:8px;aspect-ratio:1.85}main{padding:10px}}
+@media(min-width:700px){#board{width:min(94vw,1120px,calc((100dvh - 190px - (var(--visual-rows) - 1)*16px)*1.95*var(--visual-cols)/var(--visual-rows)))}}
+
+/* Compact iPad board: five columns, generous touch height. */
+header{height:72px;padding:12px 24px}header strong{font-size:17px}time{margin-top:3px;font-size:14px}header button{padding:9px 17px}
+main{padding:10px 20px}body>p{font-size:14px;margin:7px 16px 10px;min-height:25px}
+#board{gap:12px}.tile{aspect-ratio:1.92;padding:8px 10px;border-radius:12px}
+@media(min-width:700px){#board{width:min(96vw,1120px,calc((100dvh - 150px - (var(--visual-rows) - 1)*12px)*1.92*var(--visual-cols)/var(--visual-rows)))}}
+@media(max-width:699px){#board{gap:9px;width:min(96vw,calc((100dvh - 160px - (var(--visual-rows) - 1)*9px)*1.92*var(--visual-cols)/var(--visual-rows)))}.tile{aspect-ratio:1.92;padding:6px}}
+
+@media(min-width:700px){main{align-items:start;padding-top:18px}#board{align-self:start;width:min(96vw,1120px,calc((100dvh - 142px - (var(--visual-rows) - 1)*12px)*1.92*var(--visual-cols)/var(--visual-rows)))}}
